@@ -1,0 +1,1095 @@
+、/* ========================================== */
+/* 全局样式 */
+/* ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+/* ========================================== */
+/* 世界选择界面 */
+/* ========================================== */
+.world-select-screen,
+.level-select-screen {
+    width: 900px;
+    height: 600px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+}
+
+.world-select-content,
+.level-select-content {
+    text-align: center;
+    color: #fff;
+    padding: 40px;
+    width: 100%;
+}
+
+.game-title {
+    font-size: 48px;
+    margin-bottom: 15px;
+    background: linear-gradient(45deg, #4caf50, #ffd700, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.game-subtitle {
+    font-size: 18px;
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+.world-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.world-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 25px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 140px;
+    user-select: none;
+}
+
+.world-card:hover:not(.locked) {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #ffd700;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+}
+
+.world-card.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(1);
+}
+
+.world-icon {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.world-name {
+    font-size: 16px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.world-progress {
+    font-size: 12px;
+    color: #ffd700;
+    margin-top: 5px;
+}
+
+.world-select-footer,
+.level-select-content p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+#worldCoinDisplay,
+#menuCoinDisplay {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.dev-button {
+    background: rgba(255, 152, 0, 0.3);
+    color: #ff9800;
+    border: 1px dashed #ff9800;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 8px;
+    transition: all 0.3s;
+}
+
+.dev-button:hover {
+    background: rgba(255, 152, 0, 0.5);
+}
+
+/* ========================================== */
+/* 关卡选择界面 */
+/* ========================================== */
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+    padding: 0 30px;
+}
+
+.level-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 15px 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    user-select: none;
+}
+
+.level-card:hover:not(.locked) {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #ffd700;
+    transform: translateY(-3px);
+}
+
+.level-card.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(1);
+}
+
+.level-card.completed {
+    border-color: #4caf50;
+    background: rgba(76, 175, 80, 0.2);
+}
+
+.level-card .level-num {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.level-card .level-stars {
+    font-size: 14px;
+    color: #ffd700;
+}
+
+.back-button {
+    background: #607d8b;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 15px;
+    transition: all 0.3s;
+}
+
+.back-button:hover {
+    background: #546e7a;
+    transform: translateY(-2px);
+}
+
+/* ========================================== */
+/* 战前准备界面 */
+/* ========================================== */
+.prep-screen {
+    width: 900px;
+    height: 600px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+}
+
+.prep-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+}
+
+.prep-left {
+    width: 350px;
+    min-width: 350px;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    overflow-y: auto;
+}
+
+.prep-level-info h2 {
+    font-size: 22px;
+    color: #ffd700;
+    margin-bottom: 12px;
+}
+
+.prep-level-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.prep-level-detail span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#prepSun {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+#prepSkySun {
+    color: #87CEEB;
+    font-size: 13px;
+}
+
+#prepWater {
+    color: #4fc3f7;
+    font-size: 13px;
+}
+
+.prep-zombie-section h3 {
+    font-size: 16px;
+    color: #ff6b6b;
+    margin-bottom: 10px;
+}
+
+.zombie-preview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.zombie-preview-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 0, 0, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    border-radius: 8px;
+    padding: 7px 10px;
+    transition: all 0.3s;
+}
+
+.zombie-preview-card:hover {
+    background: rgba(255, 0, 0, 0.2);
+}
+
+.zombie-preview-icon {
+    font-size: 26px;
+    min-width: 32px;
+    text-align: center;
+}
+
+.zombie-preview-info {
+    flex: 1;
+}
+
+.zombie-preview-name {
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.zombie-preview-stats {
+    font-size: 10px;
+    color: #aaa;
+    margin-top: 1px;
+}
+
+.zombie-preview-desc {
+    font-size: 9px;
+    color: #ff9800;
+    margin-top: 1px;
+}
+
+.prep-tip {
+    margin-top: auto;
+    padding: 10px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 8px;
+    font-size: 12px;
+    color: #ffd700;
+}
+
+#prepWaterTip {
+    color: #4fc3f7;
+    margin-top: 5px;
+}
+
+.prep-right {
+    flex: 1;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+}
+
+.prep-right h3 {
+    font-size: 15px;
+    color: #4caf50;
+    margin-bottom: 3px;
+}
+
+.prep-plant-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.prep-plant-pool::-webkit-scrollbar {
+    width: 6px;
+}
+
+.prep-plant-pool::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+.prep-plant-pool::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.prep-plant-card {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    user-select: none;
+    text-align: center;
+    min-width: 80px;
+    position: relative;
+}
+
+.prep-plant-card:hover {
+    border-color: #ffd700;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+}
+
+.prep-plant-card.in-slot {
+    border-color: #4caf50;
+    background: rgba(76, 175, 80, 0.2);
+}
+
+.prep-plant-card.in-slot::after {
+    content: '✓';
+    position: absolute;
+    top: 3px;
+    right: 6px;
+    color: #4caf50;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.prep-plant-icon {
+    font-size: 30px;
+    margin-bottom: 3px;
+}
+
+.prep-plant-name {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.prep-plant-cost {
+    font-size: 9px;
+    color: #ffd700;
+}
+
+.prep-plant-desc {
+    font-size: 8px;
+    color: #888;
+    margin-top: 1px;
+}
+
+.prep-slots-section h3 {
+    color: #ffd700;
+    font-size: 13px;
+}
+
+#prepSlotCount {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+.prep-slots {
+    display: flex;
+    gap: 6px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    min-height: 72px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.prep-slot {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 6px 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    min-width: 65px;
+    position: relative;
+}
+
+.prep-slot:hover {
+    border-color: #ff4444;
+    background: rgba(255, 0, 0, 0.15);
+}
+
+.prep-slot.empty {
+    border-style: dashed;
+    opacity: 0.5;
+    min-width: 55px;
+}
+
+.prep-slot .slot-remove {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ff4444;
+    color: #fff;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    line-height: 18px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.prep-slot:hover .slot-remove {
+    opacity: 1;
+}
+
+.prep-slot-icon {
+    font-size: 22px;
+}
+
+.prep-slot-name {
+    font-size: 8px;
+    font-weight: bold;
+}
+
+.prep-slot-cost {
+    font-size: 7px;
+    color: #ffd700;
+}
+
+.prep-slot-empty-text {
+    font-size: 10px;
+    color: #888;
+}
+
+.prep-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.prep-start-btn {
+    flex: 1;
+    background: linear-gradient(45deg, #4caf50, #2e7d32);
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: all 0.3s;
+    user-select: none;
+}
+
+.prep-start-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+}
+
+.prep-start-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+.prep-back-btn {
+    background: #607d8b;
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    user-select: none;
+}
+
+.prep-back-btn:hover {
+    background: #546e7a;
+    transform: translateY(-2px);
+}
+
+/* ========================================== */
+/* 游戏容器 */
+/* ========================================== */
+#game-container {
+    position: relative;
+    background: #4a752c;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+    width: 900px;
+    height: 600px;
+}
+
+#gameCanvas {
+    display: block;
+    background: #4a752c;
+    cursor: crosshair;
+}
+
+#gameCanvas.shoveling {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><text y='20' font-size='20'>🔧</text></svg>") 12 12, crosshair;
+}
+
+/* ========================================== */
+/* 关卡信息栏 */
+/* ========================================== */
+.level-info {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    z-index: 50;
+    display: flex;
+    gap: 15px;
+    pointer-events: none;
+}
+
+#coinDisplay,
+#zombieRemaining {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+/* ========================================== */
+/* 顶部按钮 */
+/* ========================================== */
+.pause-button,
+.speed-button,
+.mute-button,
+.shovel-button,
+.restore-mower-btn {
+    position: absolute;
+    top: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    border: 2px solid #ffd700;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.3s;
+    z-index: 100;
+    user-select: none;
+}
+
+.pause-button {
+    right: 15px;
+}
+
+.speed-button {
+    right: 115px;
+    padding: 8px 10px;
+    font-size: 14px;
+}
+
+.mute-button {
+    right: 195px;
+    padding: 8px 10px;
+}
+
+.shovel-button {
+    right: 265px;
+    padding: 8px 10px;
+}
+
+.restore-mower-btn {
+    right: 335px;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+.pause-button:hover,
+.speed-button:hover,
+.mute-button:hover,
+.shovel-button:hover,
+.restore-mower-btn:hover {
+    background: rgba(0, 0, 0, 0.9);
+    transform: scale(1.05);
+}
+
+.shovel-button.active {
+    background: rgba(255, 100, 0, 0.8);
+    border-color: #ff4444;
+    animation: pulse 0.5s infinite;
+}
+
+.mute-button.muted {
+    border-color: #ff4444;
+    opacity: 0.6;
+}
+
+.speed-button.speed2x {
+    border-color: #ff9800;
+    color: #ff9800;
+}
+
+.speed-button.speed3x {
+    border-color: #f44336;
+    color: #f44336;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ========================================== */
+/* 游戏UI（阳光 + 植物卡片） */
+/* ========================================== */
+#game-ui {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 50;
+}
+
+#sun-count {
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffd700;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    pointer-events: auto;
+    margin-top: 50px;
+}
+
+#plant-selector {
+    display: flex;
+    gap: 4px;
+    pointer-events: auto;
+    flex-wrap: wrap;
+    max-width: 540px;
+    justify-content: flex-end;
+}
+
+.plant-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    padding: 4px 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    min-width: 58px;
+    user-select: none;
+}
+
+.plant-card:hover {
+    border-color: #ffd700;
+    transform: translateY(-2px);
+}
+
+.plant-card.selected {
+    border-color: #4caf50;
+    background: rgba(76, 175, 80, 0.3);
+    box-shadow: 0 0 12px rgba(76, 175, 80, 0.5);
+}
+
+.plant-card.cooling {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(0.4);
+}
+
+.plant-card.cooling:hover {
+    border-color: transparent;
+    transform: none;
+    box-shadow: none;
+}
+
+.plant-icon {
+    font-size: 22px;
+}
+
+.plant-name {
+    font-size: 8px;
+}
+
+.plant-cost {
+    color: #ffd700;
+    font-size: 8px;
+    font-weight: bold;
+}
+
+.cooldown-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.plant-card.cooling .cooldown-overlay {
+    height: var(--cooldown-pct, 100%);
+}
+
+/* ========================================== */
+/* 僵尸属性弹窗 */
+/* ========================================== */
+.zombie-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    z-index: 400;
+    pointer-events: none;
+    border: 1px solid #ff4444;
+    white-space: nowrap;
+}
+
+.tooltip-content div {
+    margin: 3px 0;
+}
+
+#tooltipName {
+    color: #ff4444;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* ========================================== */
+/* 暂停/结束遮罩 */
+/* ========================================== */
+.pause-overlay,
+.game-over-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.pause-overlay {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.game-over-overlay {
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 300;
+    animation: darkenBg 0.5s ease;
+}
+
+@keyframes darkenBg {
+    from {
+        background: rgba(0, 0, 0, 0);
+    }
+    to {
+        background: rgba(0, 0, 0, 0.85);
+    }
+}
+
+.pause-content,
+.game-over-content {
+    text-align: center;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 30px 45px;
+    border-radius: 20px;
+    border: 3px solid #ffd700;
+}
+
+.game-over-content {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-color: #e74c3c;
+    max-width: 480px;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.game-over-content.victory {
+    border-color: #f39c12;
+}
+
+.pause-icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.game-over-icon {
+    font-size: 60px;
+    margin-bottom: 12px;
+    animation: bounceIn 0.6s ease;
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pause-content h2,
+.game-over-content h2 {
+    margin-bottom: 12px;
+    color: #ffd700;
+    font-size: 28px;
+}
+
+.pause-content p,
+.game-over-content p {
+    margin-bottom: 20px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.game-over-stats {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 55px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #95a5a6;
+    margin-bottom: 3px;
+}
+
+.stat-value {
+    font-size: 18px;
+    color: #f39c12;
+    font-weight: bold;
+}
+
+.game-over-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.game-over-buttons button,
+.resume-button,
+.restart-button,
+.menu-button {
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    user-select: none;
+}
+
+.resume-button,
+.restart-button,
+.menu-button {
+    padding: 10px 22px;
+    margin: 4px;
+    font-size: 15px;
+}
+
+.resume-button {
+    background: #4caf50;
+}
+
+.restart-button {
+    background: #ff9800;
+}
+
+.menu-button {
+    background: #607d8b;
+}
+
+.play-again-button {
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+}
+
+.next-level-button {
+    background: linear-gradient(45deg, #f39c12, #e67e22);
+}
+
+.revive-button {
+    background: linear-gradient(45deg, #9b59b6, #8e44ad);
+}
+
+.share-button {
+    background: linear-gradient(45deg, #3498db, #2980b9);
+}
+
+/* ========================================== */
+/* 弹坑样式 */
+/* ========================================== */
+.crater {
+    position: absolute;
+    background: rgba(60, 30, 10, 0.7);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10;
+    border: 2px solid rgba(40, 20, 5, 0.8);
+}
+
+/* ========================================== */
+/* 特效动画 */
+/* ========================================== */
+@keyframes screenShake {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-5px, 3px); }
+    20% { transform: translate(5px, -3px); }
+    30% { transform: translate(-3px, -5px); }
+    40% { transform: translate(3px, 5px); }
+    50% { transform: translate(-5px, -3px); }
+    60% { transform: translate(5px, 3px); }
+    70% { transform: translate(-3px, 5px); }
+    80% { transform: translate(3px, -5px); }
+    90% { transform: translate(-5px, -3px); }
+}
+
+.screen-shake {
+    animation: screenShake 0.5s ease-in-out;
+}
+
+@keyframes redFlash {
+    0%, 100% { background: transparent; }
+    50% { background: rgba(255, 0, 0, 0.3); }
+}
+
+.red-flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    animation: redFlash 0.3s ease-in-out 3;
+    z-index: 250;
+}
+
+@keyframes confettiFall {
+    from { transform: translateY(0) rotate(0deg); opacity: 1; }
+    to { transform: translateY(600px) rotate(720deg); opacity: 0; }
+}
+
+/* ========================================== */
+/* 响应式 */
+/* ========================================== */
+@media (max-width: 950px) {
+    .world-select-screen,
+    .level-select-screen,
+    .prep-screen,
+    #game-container {
+        width: 100vw;
+        height: auto;
+        aspect-ratio: 900 / 600;
+    }
+    #gameCanvas {
+        width: 100%;
+        height: 100%;
+    }
+}

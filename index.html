@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>植物大战僵尸 - 完整版</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 世界选择界面 -->
+    <div id="world-select" class="world-select-screen">
+        <div class="world-select-content">
+            <h1 class="game-title">🌱 植物大战僵尸 🧟</h1>
+            <p class="game-subtitle">选择世界开始冒险</p>
+            <div class="world-grid" id="worldGrid"></div>
+            <div class="world-select-footer">
+                <p>💰 金币: <span id="worldCoinDisplay">50</span></p>
+                <button id="devUnlockAllBtn" class="dev-button">🔓 解锁全部关卡(测试)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 关卡选择界面 -->
+    <div id="level-select" class="level-select-screen" style="display: none;">
+        <div class="level-select-content">
+            <h1 class="game-title" id="worldTitle">世界 1</h1>
+            <p class="game-subtitle">选择关卡</p>
+            <div class="level-grid" id="levelGrid"></div>
+            <button id="backToWorldBtn" class="back-button">⬅ 返回世界选择</button>
+            <p>💰 金币: <span id="menuCoinDisplay">50</span></p>
+        </div>
+    </div>
+
+    <!-- 战前准备界面 -->
+    <div id="prep-screen" class="prep-screen" style="display: none;">
+        <div class="prep-container">
+            <div class="prep-left">
+                <div class="prep-level-info">
+                    <h2 id="prepWorldName">世界 1 - 关卡 1</h2>
+                    <div class="prep-level-detail">
+                        <span>🌊 波次: <span id="prepWaves">2</span></span>
+                        <span>☀️ 初始阳光: <span id="prepSun">200</span></span>
+                        <span id="prepSkySun">🌤️ 天空掉落阳光</span>
+                        <span id="prepWater" style="display:none;">🌊 本关有水路</span>
+                    </div>
+                </div>
+                <div class="prep-zombie-section">
+                    <h3>🧟 本关僵尸</h3>
+                    <div class="zombie-preview-list" id="zombiePreviewList"></div>
+                </div>
+                <div class="prep-tip">
+                    <p>💡 根据僵尸类型选择合适的植物</p>
+                    <p id="prepWaterTip" style="display:none;color:#4fc3f7;">💧 水路上需要睡莲</p>
+                </div>
+            </div>
+            <div class="prep-right">
+                <h3>🌱 选择植物（最多8种）</h3>
+                <div class="prep-plant-pool" id="prepPlantPool"></div>
+                <div class="prep-slots-section">
+                    <h3>📦 你的卡槽（<span id="prepSlotCount">0</span>/8）</h3>
+                    <div class="prep-slots" id="prepSlots"></div>
+                </div>
+                <div class="prep-buttons">
+                    <button id="prepStartBtn" class="prep-start-btn" disabled>⚔️ 选择植物后开始战斗</button>
+                    <button id="prepBackBtn" class="prep-back-btn">⬅ 返回选关</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏界面 -->
+    <div id="game-screen" class="game-screen" style="display: none;">
+        <div id="game-container">
+            <canvas id="gameCanvas"></canvas>
+            <div id="level-info" class="level-info">
+                <span id="levelName">关卡 1-1</span>
+                <span id="waveInfo">波次: 1/2</span>
+                <span>💰 <span id="coinDisplay">50</span></span>
+                <span id="zombieRemaining">场上: 0</span>
+            </div>
+            <button id="pauseBtn" class="pause-button">⏸️ 暂停</button>
+            <button id="speedBtn" class="speed-button">⚡ 1x</button>
+            <button id="muteBtn" class="mute-button">🔊</button>
+            <button id="shovelBtn" class="shovel-button">🔧</button>
+            <button id="restoreMowerBtn2" class="restore-mower-btn">🚜</button>
+            <div id="pauseOverlay" class="pause-overlay" style="display: none;">
+                <div class="pause-content">
+                    <div class="pause-icon">⏸️</div>
+                    <h2>游戏已暂停</h2>
+                    <p>按 ESC 或空格键继续</p>
+                    <button id="resumeBtn" class="resume-button">▶️ 继续游戏</button>
+                    <button id="restartBtn" class="restart-button">🔄 重新开始</button>
+                    <button id="backToMenuBtn" class="menu-button">🏠 返回菜单</button>
+                </div>
+            </div>
+            <div id="gameOverOverlay" class="game-over-overlay" style="display: none;">
+                <div class="game-over-content" id="gameOverContent">
+                    <div class="game-over-icon" id="gameOverIcon">💀</div>
+                    <h2 id="gameOverTitle">游戏结束</h2>
+                    <p id="gameOverMessage"></p>
+                    <div class="game-over-stats">
+                        <div class="stat"><span class="stat-label">存活时间</span><span class="stat-value" id="survivalTime">0秒</span></div>
+                        <div class="stat"><span class="stat-label">消灭僵尸</span><span class="stat-value" id="zombiesKilled">0</span></div>
+                        <div class="stat"><span class="stat-label">剩余植物</span><span class="stat-value" id="remainingPlants">0</span></div>
+                        <div class="stat"><span class="stat-label">评分</span><span class="stat-value" id="gameScore">★</span></div>
+                    </div>
+                    <div class="game-over-buttons">
+                        <button id="playAgainBtn" class="play-again-button">🔄 再来一局</button>
+                        <button id="nextLevelBtn" class="next-level-button" style="display: none;">▶️ 下一关</button>
+                        <button id="reviveBtn" class="revive-button" style="display: none;">💎 复活 (50💰)</button>
+                        <button id="backToLevelSelectBtn" class="menu-button">🗺️ 返回选关</button>
+                        <button id="backToWorldBtn2" class="menu-button">🌍 返回世界</button>
+                        <button id="shareBtn" class="share-button">📤 分享成绩</button>
+                    </div>
+                </div>
+            </div>
+            <div id="zombieTooltip" class="zombie-tooltip" style="display: none;">
+                <div class="tooltip-content">
+                    <div id="tooltipName">僵尸</div>
+                    <div>血量: <span id="tooltipHealth">0</span></div>
+                    <div>速度: <span id="tooltipSpeed">0</span></div>
+                    <div>伤害: <span id="tooltipDamage">0</span></div>
+                </div>
+            </div>
+            <div id="game-ui">
+                <div id="sun-count">☀️ 阳光: <span id="sunValue">200</span></div>
+                <div id="plant-selector"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/levelData.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
